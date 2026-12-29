@@ -420,7 +420,7 @@ function makeLabelTexture() {
     // texte en anneau
     g.font = '600 20px ui-sans-serif, system-ui, sans-serif';
     g.fillStyle = 'rgba(255,255,255,.65)';
-    const ring = 'VOTRE MUSIQUE · VOTRE SERVEUR · VOTRE SON · ';
+    const ring = 'VOTRE MUSIQUE · VOS AMIS · VOS PLAYLISTS · ';
     for (let i = 0; i < ring.length; i++) {
         const ang = (i / ring.length) * Math.PI * 2 - Math.PI / 2;
         g.save(); g.translate(s / 2 + Math.cos(ang) * 210, s / 2 + Math.sin(ang) * 210); g.rotate(ang + Math.PI / 2); g.fillText(ring[i], 0, 0); g.restore();

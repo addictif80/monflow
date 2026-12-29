@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>MonFlow — Votre streaming musical privé</title>
-    <meta name="description" content="Votre propre service de streaming musical : bibliothèque privée, lecteur web, compatible Android Auto et CarPlay via les apps Subsonic. Sans publicité, sans algorithme.">
+    <title>MonFlow — Le streaming musical collaboratif</title>
+    <meta name="description" content="Le streaming musical qui s'écoute à plusieurs : playlists collaboratives, profils publics, lecteur web et apps mobiles. Sans publicité, sans algorithme.">
     <meta name="theme-color" content="#05060d">
     <link rel="canonical" href="{{ rtrim(config('app.url'), '/') }}/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="MonFlow — Plongez dans le sillon">
-    <meta property="og:description" content="Votre propre service de streaming musical. Sans publicité, sans algorithme.">
+    <meta property="og:description" content="Le streaming musical qui s'écoute à plusieurs. Sans publicité, sans algorithme.">
     <meta property="og:url" content="{{ rtrim(config('app.url'), '/') }}/">
     <meta property="og:image" content="{{ rtrim(config('app.url'), '/') }}/icons/icon-512.png">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -42,11 +42,11 @@
         {{-- ───────── Hero ───────── --}}
         <section class="hero" id="top">
             <div class="hero-copy">
-                <p class="eyebrow reveal"><span class="dot"></span> Streaming musical privé</p>
+                <p class="eyebrow reveal"><span class="dot"></span> Streaming musical collaboratif</p>
                 <h1 class="reveal" style="--d:.08s">Plongez dans<br><em>le sillon.</em></h1>
                 <p class="lead reveal" style="--d:.16s">
-                    Votre bibliothèque, sur votre propre serveur, dans toutes vos poches.
-                    Pas de publicité. Pas d'algorithme qui décide pour vous. Juste votre musique.
+                    Le streaming musical qui s'écoute à plusieurs : construisez des playlists à plusieurs,
+                    partagez vos goûts, découvrez ceux des autres. Sans publicité, sans algorithme.
                 </p>
                 <div class="hero-actions reveal" style="--d:.24s">
                     <a href="/register" class="btn btn-solid btn-lg">Commencer</a>
@@ -65,25 +65,25 @@
         {{-- ───────── Fonctionnalités ───────── --}}
         <section class="block" id="fonctions">
             <header class="block-head reveal">
-                <p class="eyebrow">Ce que vous obtenez</p>
-                <h2>Un vrai service de streaming,<br>à votre échelle.</h2>
+                <p class="eyebrow">Ce qui nous distingue</p>
+                <h2>La musique est meilleure<br>quand on la partage.</h2>
             </header>
 
             <div class="cards">
                 <article class="card tilt reveal">
                     <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v2M21 12h-2"/></svg></div>
-                    <h3>Votre bibliothèque, chez vous</h3>
-                    <p>Votre musique est hébergée sur un serveur Navidrome dédié. Aucune pub, aucune recommandation imposée : vous écoutez ce que vous choisissez.</p>
+                    <h3>Des playlists à plusieurs</h3>
+                    <p>Invitez des amis comme collaborateurs : chacun ajoute ses morceaux à la même playlist, qui se met à jour pour tout le monde.</p>
                 </article>
                 <article class="card tilt reveal" style="--d:.06s">
                     <div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
-                    <h3>Sur tous vos appareils</h3>
-                    <p>Lecteur web intégré, et compatibilité avec les apps Subsonic : Symfonium, Ultrasonic, play:Sub, Amperfy… Android Auto et CarPlay via ces applications.</p>
+                    <h3>Partout avec vous</h3>
+                    <p>Lecteur web intégré, et compatibilité avec de nombreuses applications mobiles : Symfonium, Ultrasonic, play:Sub, Amperfy… Android Auto et CarPlay via ces applications.</p>
                 </article>
                 <article class="card tilt reveal" style="--d:.12s">
                     <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h11M4 12h11M4 17h7"/><path d="M19 15V6l-3 1"/><circle cx="17" cy="16" r="2"/></svg></div>
-                    <h3>Playlists à partager</h3>
-                    <p>Créez vos playlists, rendez-les publiques, abonnez-vous à celles des autres membres et partagez votre profil avec un simple lien.</p>
+                    <h3>Une communauté, un profil</h3>
+                    <p>Rendez vos playlists publiques, abonnez-vous à celles des autres membres et partagez votre profil avec un simple lien.</p>
                 </article>
                 <article class="card tilt reveal">
                     <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 5h14M5 9h14M5 13h9M5 17h6"/></svg></div>
@@ -97,8 +97,8 @@
                 </article>
                 <article class="card tilt reveal" style="--d:.12s">
                     <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
-                    <h3>Vous gardez la main</h3>
-                    <p>Gérez vos appareils connectés, exportez vos données ou supprimez votre compte depuis votre espace. Paiements sécurisés par Stripe.</p>
+                    <h3>Sans pub, sans algorithme</h3>
+                    <p>Vous écoutez ce que vous et vos amis choisissez, pas ce qu'une recommandation automatique vous impose. Appareils, données et compte restent sous votre contrôle ; paiements sécurisés par Stripe.</p>
                 </article>
             </div>
         </section>
@@ -110,9 +110,9 @@
                 <h2>Du clic à la première note.</h2>
             </header>
             <ol class="steps">
-                <li class="step reveal"><span class="num">01</span><h3>Créez votre compte</h3><p>Une adresse email, un mot de passe, une confirmation. Votre accès Navidrome est préparé automatiquement.</p></li>
+                <li class="step reveal"><span class="num">01</span><h3>Créez votre compte</h3><p>Une adresse email, un mot de passe, une confirmation. Votre accès est prêt automatiquement.</p></li>
                 <li class="step reveal" style="--d:.08s"><span class="num">02</span><h3>Choisissez une formule</h3><p>Prépayez 1, 3, 6 ou 12 mois par carte, avec un éventuel code promo, ou utilisez votre portefeuille.</p></li>
-                <li class="step reveal" style="--d:.16s"><span class="num">03</span><h3>Écoutez partout</h3><p>Ouvrez le lecteur web, ou saisissez les mêmes identifiants dans votre application Subsonic préférée.</p></li>
+                <li class="step reveal" style="--d:.16s"><span class="num">03</span><h3>Écoutez partout</h3><p>Ouvrez le lecteur web, ou saisissez les mêmes identifiants dans votre application mobile préférée, puis invitez vos amis.</p></li>
             </ol>
         </section>
 
@@ -134,8 +134,8 @@
                         </p>
                         <ul>
                             <li>{{ $plan->max_devices }} appareil{{ $plan->max_devices > 1 ? 's' : '' }} simultané{{ $plan->max_devices > 1 ? 's' : '' }}</li>
-                            <li>Lecteur web, playlists, paroles</li>
-                            <li>Compatible apps Subsonic</li>
+                            <li>Lecteur web, paroles synchronisées</li>
+                            <li>Playlists collaboratives et profil public</li>
                         </ul>
                         <a href="/register" class="btn btn-solid btn-block">Choisir cette formule</a>
                     </article>
@@ -153,8 +153,12 @@
             </header>
             <div class="faq reveal">
                 <details>
-                    <summary>Quelles applications puis-je utiliser ?</summary>
-                    <p>Le lecteur web de MonFlow fonctionne dans n'importe quel navigateur. Pour le mobile, toute application compatible Subsonic convient : Symfonium, Ultrasonic ou DSub sur Android (Android Auto compatible pour certaines), play:Sub ou Amperfy sur iOS (CarPlay compatible pour certaines).</p>
+                    <summary>Sur quoi puis-je écouter MonFlow ?</summary>
+                    <p>Le lecteur web de MonFlow fonctionne dans n'importe quel navigateur. Pour le mobile, de nombreuses applications compatibles conviennent : Symfonium, Ultrasonic ou DSub sur Android (Android Auto compatible pour certaines), play:Sub ou Amperfy sur iOS (CarPlay compatible pour certaines).</p>
+                </details>
+                <details>
+                    <summary>Comment fonctionnent les playlists collaboratives ?</summary>
+                    <p>Depuis une de vos playlists, invitez un autre membre : il devient collaborateur et peut y ajouter ou retirer des morceaux. Vous pouvez aussi la rendre publique pour que d'autres membres s'y abonnent et la suivent.</p>
                 </details>
                 <details>
                     <summary>Que se passe-t-il si mon paiement échoue ?</summary>
