@@ -17,7 +17,7 @@
 <link rel="apple-touch-startup-image" href="/icons/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)">
 <link rel="apple-touch-startup-image" href="/icons/splash-2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)">
 <title>Lecteur — MonFlow</title>
-<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="/css/app.css?v={{ @filemtime(public_path('css/app.css')) }}">
 <style>
     :root {
         --c-bg: #070810;

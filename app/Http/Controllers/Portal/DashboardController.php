@@ -18,7 +18,7 @@ class DashboardController extends Controller
         return view('portal.dashboard', [
             'activeSub' => $user->activeSubscription?->load('plan'),
             'pendingSub' => $pendingSub,
-            'wallet' => $user->wallet,
+            'wallet' => $user->wallet ?? Wallet::create(['user_id' => $user->id]),
             'recentPayments' => Payment::where('user_id', $user->id)->latest()->take(5)->get(),
             'unreadNotifications' => Notification::where('user_id', $user->id)->unread()->count(),
         ]);
