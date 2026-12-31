@@ -1,0 +1,17 @@
+{
+  "name": "monflow-assets",
+  "private": true,
+  "description": "Outils de build front (landing 3D + CSS Tailwind compil\u00e9). Les fichiers g\u00e9n\u00e9r\u00e9s sont commit\u00e9s dans public/.",
+  "scripts": {
+    "build:landing": "esbuild resources/landing/scene.js --bundle --minify --format=iife --target=es2020 --outfile=public/js/landing.js",
+    "build:css": "tailwindcss -c tailwind.config.js -i resources/css/app.css -o public/css/app.css --minify",
+    "build": "npm run build:landing && npm run build:css && npm run build:vendor",
+    "build:vendor": "cp node_modules/chart.js/dist/chart.umd.js public/js/vendor/chart.umd.js"
+  },
+  "devDependencies": {
+    "chart.js": "^4.6.4",
+    "esbuild": "^0.24.0",
+    "tailwindcss": "^3.4.17",
+    "three": "^0.170.0"
+  }
+}

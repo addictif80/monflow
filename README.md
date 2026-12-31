@@ -25,6 +25,12 @@ automatiquement avec Navidrome (création, suspension, réactivation, suppressio
 - Historique complet des paiements
 - Système de tickets de support
 
+### Landing page publique
+- `/` affiche pour les visiteurs une landing 3D (scène Three.js pilotée par le scroll, vinyle en shader, tunnel d'égaliseur, bouton « Écouter » qui synthétise une boucle via WebAudio). Les utilisateurs connectés sont redirigés vers `/portal` ou `/admin`.
+- Les formules actives (`plans.is_active`) sont affichées automatiquement.
+- Sans WebGL ou avec `prefers-reduced-motion`, la page reste entièrement utilisable (fond dégradé / rendu statique).
+- Sources : `resources/landing/scene.js` (3D), `resources/views/landing.blade.php`, `public/css/landing.css`.
+
 ### Panel admin
 - Tableau de bord avec KPIs (utilisateurs, revenus mensuels, tickets ouverts)
 - CRUD utilisateurs + suspension/réactivation/suppression manuelle
@@ -121,6 +127,23 @@ automatiquement avec Navidrome (création, suspension, réactivation, suppressio
    chown -R VOTRE-USER:VOTRE-USER storage bootstrap/cache
    chmod -R 775 storage bootstrap/cache
    ```
+
+### Domaine et redirection (Nginx Proxy Manager)
+
+L'application est servie sur `client.abhd.fr`. Pour que `monflow.fr` mène à la landing :
+Hosts → Redirection Hosts → Add : *Domain Names* `monflow.fr`, `www.monflow.fr` ; *Forward Scheme* `https` ;
+*Forward Domain* `client.abhd.fr` ; *Redirect code* `301` ; cocher *Preserve Path* ; activer le SSL (Let's Encrypt, Force SSL).
+`APP_URL` doit valoir `https://client.abhd.fr` (utilisé pour la balise canonique et l'aperçu Open Graph).
+
+### Assets front
+
+Aucun CDN : Tailwind est compilé et Three.js / Chart.js sont embarqués. Les fichiers générés sont **commités** dans `public/`
+(inutile d'avoir Node en production). Après modification d'une vue (classes Tailwind) ou de la scène 3D :
+
+```bash
+npm install
+npm run build   # public/css/app.css, public/js/landing.js, public/js/vendor/chart.umd.js
+```
 
 ## Architecture
 

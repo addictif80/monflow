@@ -15,29 +15,51 @@ class AdminController extends Controller
     public function dashboard()
     {
         $now = now();
-        $lastMonth = now()->subMonth();
+        $monthStart = $now->copy()->startOfMonth();
+        $lastMonthStart = $now->copy()->subMonthNoOverflow()->startOfMonth();
+
+        $revenueMonth = (float) Payment::where('status', 'succeeded')->where('created_at', '>=', $monthStart)->sum('amount');
+        $revenueLastMonth = (float) Payment::where('status', 'succeeded')->whereBetween('created_at', [$lastMonthStart, $monthStart])->sum('amount');
+
+        // MRR estimé : abonnements actifs, prix de la formule ramené au mois.
+        $mrr = Subscription::where('status', 'active')->with('plan:id,price,billing_cycle')->get()
+            ->sum(fn ($s) => $s->plan ? (float) $s->plan->price / max(1, intdiv($s->plan->period_days, 30)) : 0);
+
+        // 6 derniers mois, y compris ceux sans paiement (affichés à 0).
+        $byMonth = Payment::where('status', 'succeeded')
+            ->where('created_at', '>=', $now->copy()->subMonthsNoOverflow(5)->startOfMonth())
+            ->get(['created_at', 'amount'])
+            ->groupBy(fn ($p) => $p->created_at->format('Y-m'))
+            ->map(fn ($group) => round((float) $group->sum('amount'), 2));
+        $monthlyRevenue = collect(range(5, 0))->mapWithKeys(function ($i) use ($now, $byMonth) {
+            $m = $now->copy()->subMonthsNoOverflow($i);
+            return [$m->format('m/Y') => $byMonth->get($m->format('Y-m'), 0)];
+        });
+
+        $activeSubs = Subscription::where('status', 'active')->count();
+
         return view('admin.dashboard', [
             'totalUsers' => User::where('is_admin', false)->count(),
             'activeUsers' => User::where('status', 'active')->where('is_admin', false)->count(),
             'suspendedUsers' => User::where('status', 'suspended')->count(),
             'deletedUsers' => User::where('status', 'deleted')->count(),
-            'activeSubs' => Subscription::where('status', 'active')->count(),
-            'revenueMonth' => Payment::where('status', 'succeeded')->whereMonth('created_at', $now->month)->whereYear('created_at', $now->year)->sum('amount'),
-            'revenueLastMonth' => Payment::where('status', 'succeeded')->whereMonth('created_at', $lastMonth->month)->whereYear('created_at', $lastMonth->year)->sum('amount'),
-            'newUsersMonth' => User::where('is_admin', false)->whereMonth('created_at', $now->month)->whereYear('created_at', $now->year)->count(),
-            'churnMonth' => Subscription::where('status', 'cancelled')->whereMonth('cancelled_at', $now->month)->whereYear('cancelled_at', $now->year)->count(),
+            'activeSubs' => $activeSubs,
+            'revenueMonth' => $revenueMonth,
+            'revenueLastMonth' => $revenueLastMonth,
+            'mrr' => $mrr,
+            'arpu' => $activeSubs > 0 ? $mrr / $activeSubs : 0,
+            'newUsersMonth' => User::where('is_admin', false)->where('created_at', '>=', $monthStart)->count(),
+            'churnMonth' => Subscription::where('status', 'cancelled')->where('cancelled_at', '>=', $monthStart)->count(),
             'expiringSoon' => Subscription::where('status', 'active')->where('current_period_end', '<=', now()->addDays(7))->where('current_period_end', '>', now())->count(),
+            // Abonnements « actifs » dont l'échéance est dépassée : relances / suspension à venir.
+            'overdueSubs' => Subscription::where('status', 'active')->where('current_period_end', '<', $now)->count(),
+            'failedPaymentsMonth' => Payment::where('status', 'failed')->where('created_at', '>=', $monthStart)->count(),
             'openTickets' => Ticket::whereIn('status', ['open', 'in_progress'])->count(),
+            'waitingTickets' => Ticket::where('status', 'open')->count(),
+            'newFeedbacks' => Feedback::where('status', 'new')->count(),
             'recentPayments' => Payment::with('user')->latest()->take(10)->get(),
             'recentTickets' => Ticket::with('user')->latest()->take(5)->get(),
-            // Groupé en PHP plutôt qu'avec DATE_FORMAT() (spécifique MySQL, absent
-            // de SQLite) pour rester portable entre l'environnement de test et la prod.
-            'monthlyRevenue' => Payment::where('status', 'succeeded')
-                ->where('created_at', '>=', now()->subMonths(6)->startOfMonth())
-                ->get(['created_at', 'amount'])
-                ->groupBy(fn ($p) => $p->created_at->format('Y-m'))
-                ->map(fn ($group) => $group->sum('amount'))
-                ->sortKeys(),
+            'monthlyRevenue' => $monthlyRevenue,
         ]);
     }
 

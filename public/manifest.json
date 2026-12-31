@@ -1,7 +1,7 @@
 {
   "name": "MonFlow",
   "short_name": "MonFlow",
-  "description": "Votre lecteur de musique personnel",
+  "description": "Le streaming musical collaboratif",
   "start_url": "/player",
   "scope": "/",
   "display": "standalone",

@@ -15,12 +15,7 @@ Route::get('/u/{displayName}', [\App\Http\Controllers\PublicProfileController::c
 Route::get('/public/playlists/{sharedId}/tracks', [\App\Http\Controllers\PublicProfileController::class, 'playlistTracks']);
 
 // ─── Public ───
-Route::get('/', function () {
-    if (\Illuminate\Support\Facades\Auth::check()) {
-        return redirect(\Illuminate\Support\Facades\Auth::user()->is_admin ? '/admin' : '/portal');
-    }
-    return redirect('/login');
-});
+Route::get('/', [\App\Http\Controllers\LandingController::class, 'index'])->name('landing');
 
 // ─── Auth ───
 Route::middleware('guest')->group(function () {

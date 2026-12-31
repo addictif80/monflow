@@ -51,15 +51,7 @@
                         @endif
                     </td>
                     <td class="px-4 py-3">
-                        @if(in_array($t->status, ['open', 'in_progress']))
-                            <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">{{ $t->status }}</span>
-                        @elseif(in_array($t->status, ['waiting_customer']))
-                            <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">{{ $t->status }}</span>
-                        @elseif($t->status === 'resolved')
-                            <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">{{ $t->status }}</span>
-                        @else
-                            <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-zinc-800 text-zinc-500 border border-zinc-700">{{ $t->status }}</span>
-                        @endif
+                        <x-status :value="$t->status" />
                     </td>
                     <td class="px-4 py-3 text-zinc-500">{{ $t->created_at->format('d/m/Y H:i') }}</td>
                 </tr>

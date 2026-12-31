@@ -68,3 +68,6 @@ storage/framework/testing/*
 storage/logs/*.log
 !storage/logs/.gitkeep
 .phpunit.result.cache
+
+# Front tooling
+node_modules/

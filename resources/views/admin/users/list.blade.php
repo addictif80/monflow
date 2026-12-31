@@ -3,7 +3,7 @@
 @section('title', 'Utilisateurs — Admin MonFlow')
 
 @section('content')
-<div class="flex items-center justify-between mb-6">
+<div class="flex flex-wrap items-center justify-between gap-3 mb-6">
     <div>
         <h1 class="text-base font-semibold text-zinc-100">Utilisateurs</h1>
         <p class="text-sm text-zinc-500 mt-0.5">Gestion des comptes utilisateurs</p>
@@ -44,13 +44,7 @@
                         </td>
                         <td class="px-4 py-3 text-zinc-400">{{ $user->email }}</td>
                         <td class="px-4 py-3">
-                            @if($user->status === 'active')
-                                <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">active</span>
-                            @elseif($user->status === 'suspended')
-                                <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-red-500/10 text-red-400 border border-red-500/20">suspendu</span>
-                            @elseif($user->status === 'deleted')
-                                <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-zinc-800 text-zinc-500 border border-zinc-700">supprimé</span>
-                            @endif
+                            <x-status :value="$user->status" />
                         </td>
                         <td class="px-4 py-3 text-zinc-500">{{ $user->created_at->format('d/m/Y H:i') }}</td>
                     </tr>
