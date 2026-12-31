@@ -46,10 +46,15 @@ Thumbs.db
 # Laravel
 /vendor/
 /node_modules/
-/bootstrap/cache/
+/bootstrap/cache/*
+!/bootstrap/cache/.gitkeep
 /storage/*.key
-composer.lock
 public/storage
+storage/app/*
+!storage/app/.gitkeep
+!storage/app/public/
+storage/app/public/*
+!storage/app/public/.gitkeep
 
 # Laravel storage (compiled views, cache, sessions — garder les dossiers, ignorer le contenu)
 storage/framework/views/*
