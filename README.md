@@ -130,10 +130,10 @@ automatiquement avec Navidrome (création, suspension, réactivation, suppressio
 
 ### Domaine et redirection (Nginx Proxy Manager)
 
-L'application est servie sur `client.abhd.fr`. Pour que `monflow.fr` mène à la landing :
+L'application est servie sur `client.monflow.fr`. Pour que `monflow.fr` mène à la landing :
 Hosts → Redirection Hosts → Add : *Domain Names* `monflow.fr`, `www.monflow.fr` ; *Forward Scheme* `https` ;
-*Forward Domain* `client.abhd.fr` ; *Redirect code* `301` ; cocher *Preserve Path* ; activer le SSL (Let's Encrypt, Force SSL).
-`APP_URL` doit valoir `https://client.abhd.fr` (utilisé pour la balise canonique et l'aperçu Open Graph).
+*Forward Domain* `client.monflow.fr` ; *Redirect code* `301` ; cocher *Preserve Path* ; activer le SSL (Let's Encrypt, Force SSL).
+`APP_URL` doit valoir `https://client.monflow.fr` (utilisé pour la balise canonique et l'aperçu Open Graph).
 
 ### Assets front
 
